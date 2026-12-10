@@ -11,7 +11,7 @@ module.exports = {
   plugins: {
     "@ansanloms/textlint-plugin-yaml-keys": {
       // 抽出対象とする yaml キー。`*` / `[]` / 階層パス対応。詳細は ansanloms/textlint-plugin-yaml-keys を参照。
-      keys: ["description", "summary"],
+      files: [{ keys: ["description", "summary"] }],
     },
   },
   rules: {
