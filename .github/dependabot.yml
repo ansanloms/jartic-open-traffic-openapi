@@ -1,7 +1,6 @@
 version: 2
 updates:
-  # npm の更新には .npmrc の min-release-age も掛かる (Dependabot はその値を cooldown の下限として適用する)。
-  # cooldown も明示するのは zizmor の dependabot-cooldown を通すため。.npmrc は github-actions には効かない。
+  # npm では Dependabot が .npmrc の min-release-age を cooldown の下限として適用する。
   # 参照: https://github.com/dependabot/dependabot-core/pull/15132
   - package-ecosystem: "npm"
     directory: "/"
@@ -19,6 +18,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # .npmrc は github-actions に効かないので、cooldown はここで決める。
     cooldown:
       default-days: 7
     commit-message:
